@@ -147,10 +147,14 @@ main {
 
 .account-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
   padding: 14px;
+}
+
+.account-main {
+  min-width: 0;
 }
 
 .account-row strong,
@@ -158,9 +162,14 @@ main {
   display: block;
 }
 
+.account-row strong {
+  margin-bottom: 2px;
+}
+
 .account-row span,
 .account-row p,
 .panel-heading p,
+.opportunity-heading p,
 .message,
 dt {
   color: var(--muted);
@@ -168,7 +177,16 @@ dt {
 
 .account-row p {
   margin-bottom: 0;
-  white-space: nowrap;
+}
+
+.account-meta,
+.account-next {
+  line-height: 1.45;
+}
+
+.account-next {
+  margin-top: 10px;
+  font-size: 0.85rem;
 }
 
 .panel-heading {
@@ -184,6 +202,16 @@ dt {
 
 .opportunity-card {
   padding: 18px;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.opportunity-card:hover {
+  border-color: #b8c2cc;
+  box-shadow: 0 10px 24px rgb(23 32 42 / 8%);
+  transform: translateY(-1px);
 }
 
 .card-topline {
@@ -194,7 +222,14 @@ dt {
   margin-bottom: 12px;
 }
 
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .risk,
+.forecast,
 .score {
   display: inline-flex;
   align-items: center;
@@ -203,6 +238,26 @@ dt {
   padding: 2px 9px;
   font-size: 0.78rem;
   font-weight: 700;
+}
+
+.forecast-commit {
+  background: #dcfae6;
+  color: #067647;
+}
+
+.forecast-best-case {
+  background: #e0f2fe;
+  color: #026aa2;
+}
+
+.forecast-pipeline {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.forecast-at-risk {
+  background: #fee4e2;
+  color: var(--critical);
 }
 
 .risk-critical {
@@ -252,6 +307,19 @@ dt {
   color: var(--text);
 }
 
+.opportunity-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.opportunity-heading h3,
+.opportunity-heading p {
+  margin-bottom: 4px;
+}
+
 .message {
   margin-bottom: 16px;
   line-height: 1.5;
@@ -264,6 +332,12 @@ dl {
   margin: 0 0 14px;
 }
 
+.account-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
 dt {
   font-size: 0.72rem;
   font-weight: 700;
@@ -273,6 +347,46 @@ dt {
 dd {
   margin: 2px 0 0;
   overflow-wrap: anywhere;
+}
+
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 82%, var(--surface-strong));
+  padding: 18px;
+}
+
+.empty-state strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.empty-state p {
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.empty-state-error {
+  border-color: #fecdca;
+  background: #fff7f5;
+}
+
+.state-action {
+  margin-top: 14px;
+  min-height: 36px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 0 12px;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.state-action:hover {
+  background: var(--accent-strong);
 }
 
 @media (max-width: 860px) {
@@ -292,5 +406,11 @@ dd {
   .layout,
   dl {
     grid-template-columns: 1fr;
+  }
+
+  .opportunity-heading,
+  .account-row {
+    align-items: stretch;
+    flex-direction: column;
   }
 }
