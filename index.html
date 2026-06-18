@@ -7,54 +7,74 @@
     <link rel="stylesheet" href="src/styles.css">
   </head>
   <body>
-    <header class="app-header">
-      <div>
-        <p class="eyebrow">Pipeline Pulse CRM</p>
-        <h1>CRM Pipeline Dashboard</h1>
-      </div>
-      <div class="header-actions">
-        <label for="owner-filter">Owner</label>
-        <select id="owner-filter">
-          <option value="all">All owners</option>
-        </select>
-      </div>
-    </header>
+    <div class="browser-frame">
+      <header class="browser-chrome" aria-label="Application chrome">
+        <div class="window-controls" aria-hidden="true">
+          <span class="control-close"></span>
+          <span class="control-minimize"></span>
+          <span class="control-maximize"></span>
+        </div>
+        <div class="browser-tab">
+          <span class="tab-mark" aria-hidden="true"></span>
+          <span>Pipeline Pulse CRM</span>
+        </div>
+        <div class="address-bar" aria-label="Dashboard location">
+          <span class="address-status" aria-hidden="true"></span>
+          <span>pipeline.local/dashboard</span>
+        </div>
+      </header>
 
-    <main>
-      <section class="metrics" aria-label="Pipeline metrics">
-        <article>
-          <span id="metric-open">$0</span>
-          <p>Open pipeline</p>
-        </article>
-        <article>
-          <span id="metric-weighted">$0</span>
-          <p>Weighted pipeline</p>
-        </article>
-        <article>
-          <span id="metric-critical">0</span>
-          <p>Critical deals</p>
-        </article>
-        <article>
-          <span id="metric-overdue">0</span>
-          <p>Overdue tasks</p>
-        </article>
-      </section>
+      <header class="app-header">
+        <div class="title-group">
+          <p class="eyebrow">Pipeline Pulse CRM</p>
+          <h1>Pipeline Dashboard</h1>
+        </div>
+        <div class="header-actions">
+          <label for="owner-filter">Owner</label>
+          <select id="owner-filter">
+            <option value="all">All owners</option>
+          </select>
+        </div>
+      </header>
 
-      <section class="layout">
-        <aside class="account-panel">
-          <h2>Account Health</h2>
-          <div id="account-list" class="account-list"></div>
-        </aside>
-
-        <section class="pipeline-panel">
-          <div class="panel-heading">
-            <h2>Open Opportunities</h2>
-            <p id="result-count">0 deals</p>
-          </div>
-          <div id="opportunity-list" class="opportunity-list"></div>
+      <main class="dashboard">
+        <section class="metrics" aria-label="Pipeline metrics">
+          <article class="metric-card">
+            <span id="metric-open">$0</span>
+            <p>Open pipeline</p>
+          </article>
+          <article class="metric-card">
+            <span id="metric-weighted">$0</span>
+            <p>Weighted pipeline</p>
+          </article>
+          <article class="metric-card">
+            <span id="metric-critical">0</span>
+            <p>Critical deals</p>
+          </article>
+          <article class="metric-card">
+            <span id="metric-overdue">0</span>
+            <p>Overdue tasks</p>
+          </article>
         </section>
-      </section>
-    </main>
+
+        <section class="layout">
+          <aside class="account-panel" aria-labelledby="account-heading">
+            <div class="section-heading">
+              <h2 id="account-heading">Account Health</h2>
+            </div>
+            <div id="account-list" class="account-list"></div>
+          </aside>
+
+          <section class="pipeline-panel" aria-labelledby="opportunities-heading">
+            <div class="panel-heading">
+              <h2 id="opportunities-heading">Open Opportunities</h2>
+              <p id="result-count">0 deals</p>
+            </div>
+            <div id="opportunity-list" class="opportunity-list"></div>
+          </section>
+        </section>
+      </main>
+    </div>
 
     <script type="module" src="src/main.js"></script>
   </body>
